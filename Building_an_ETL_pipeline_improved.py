@@ -133,11 +133,11 @@ def dag_sim_example():
                 FROM (
                     SELECT user_id 
                     FROM simulator_20250620.message_actions 
-                    WHERE toDate(time) = yesterday()
+                    WHERE time = yesterday()
                     UNION ALL
                     SELECT receiver_id 
                     FROM simulator_20250620.message_actions 
-                    WHERE toDate(time) = yesterday()
+                    WHERE time = yesterday()
                 ) AS users
             ),
             sent AS (
@@ -146,7 +146,7 @@ def dag_sim_example():
                     count(*) AS messages_sent,
                     count(DISTINCT receiver_id) AS users_sent
                 FROM simulator_20250620.message_actions
-                WHERE toDate(time) = yesterday()
+                WHERE time = yesterday()
                 GROUP BY user_id
             ),
             received AS (
@@ -155,7 +155,7 @@ def dag_sim_example():
                     count(*) AS messages_received,
                     count(DISTINCT user_id) AS users_received
                 FROM simulator_20250620.message_actions
-                WHERE toDate(time) = yesterday()
+                WHERE time = yesterday()
                 GROUP BY receiver_id
             )
             SELECT
@@ -197,11 +197,11 @@ def dag_sim_example():
             FROM (
                 SELECT user_id, toDate(time) AS event_date, gender, age, os
                 FROM simulator_20250620.message_actions 
-                WHERE toDate(time) = yesterday()
+                WHERE time = yesterday()
                 UNION ALL
                 SELECT user_id, toDate(time) AS event_date, gender, age, os 
                 FROM simulator_20250620.feed_actions 
-                WHERE toDate(time) = yesterday()
+                WHERE time = yesterday()
             ) AS users_1
         """
         
